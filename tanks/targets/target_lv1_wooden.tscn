@@ -7,9 +7,13 @@
 [ext_resource type="Texture2D" uid="uid://b0cwxka6txhbu" path="res://sprites/Ui/progress_bar_background.png" id="3_yfgws"]
 [ext_resource type="Texture2D" uid="uid://o2hwk76nxs0f" path="res://sprites/Ui/progress_bar_filled.png" id="4_6v61f"]
 [ext_resource type="AudioStream" uid="uid://dus6y78ldsgw1" path="res://sfx/u_xjrmmgxfru-hit-tree-03-266306.mp3" id="4_bc4ys"]
+[ext_resource type="Texture2D" uid="uid://bcr8kfaqsxiyu" path="res://sprites/tank_target/target_effect_elements/wood_hit_effect_1.png" id="5_cqen0"]
 [ext_resource type="FontFile" uid="uid://bf5q81fbv8uay" path="res://fonts/PixelifySans-Regular.ttf" id="5_drp87"]
+[ext_resource type="AudioStream" uid="uid://d0tbh55e502ur" path="res://sfx/dragon-studio-button-press-382713.mp3" id="5_r4tgp"]
+[ext_resource type="Texture2D" uid="uid://l1fynhxbfagw" path="res://sprites/tank_target/target_effect_elements/wood_hit_effect_2.png" id="6_2ry0b"]
 [ext_resource type="Texture2D" uid="uid://degfsybc67xy3" path="res://sprites/Ui/button_bg_1_hover1.png" id="6_rynm7"]
 [ext_resource type="Texture2D" uid="uid://b4wjthypoceun" path="res://sprites/Ui/button_bg_1.png" id="7_dcv0n"]
+[ext_resource type="Texture2D" uid="uid://baiymy5b1buvf" path="res://sprites/tank_target/target_effect_elements/wood_hit_effect_3.png" id="7_r4tgp"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_t4kkl"]
 size = Vector2(6, 12)
@@ -28,6 +32,8 @@ collision_mask = 2
 script = ExtResource("1_ql07f")
 health_max = 10.0
 hit_sfx = Array[AudioStream]([ExtResource("2_bc4ys"), ExtResource("3_cqen0"), ExtResource("4_bc4ys")])
+button_sfx = Array[AudioStream]([ExtResource("5_r4tgp")])
+debris_textures = Array[Texture2D]([ExtResource("5_cqen0"), ExtResource("6_2ry0b"), ExtResource("7_r4tgp")])
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1630213508]
 position = Vector2(6, -6)

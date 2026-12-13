@@ -53,7 +53,7 @@ starting_target = ExtResource("6_0p8va")
 [node name="SpawnPoint" type="Marker2D" parent="target_manager" unique_id=1558880309]
 
 [node name="SpawnPoint2" type="Marker2D" parent="target_manager" unique_id=605176585]
-position = Vector2(43, 0)
+position = Vector2(-37, 0)
 
 [node name="ui_buttons" parent="." unique_id=1766786371 instance=ExtResource("10_18igh")]
 ui_menu = ExtResource("11_o4n7p")
