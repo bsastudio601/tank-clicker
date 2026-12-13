@@ -4,6 +4,7 @@ extends Node2D
 @export var starting_tank: PackedScene
 
 var current_tank: tank_data
+var locked_target: target_data = null 
 
 
 func _ready() -> void:

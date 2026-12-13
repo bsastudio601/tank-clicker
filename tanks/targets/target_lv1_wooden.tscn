@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://dqi11vahwqqe6"]
+
+[ext_resource type="Script" uid="uid://cv50i53bu4svr" path="res://tanks/targets/target_data.gd" id="1_ql07f"]
+[ext_resource type="Texture2D" uid="uid://83hthjfa0qa5" path="res://sprites/tank_target/wood_target_l1.png" id="2_3pc2x"]
+[ext_resource type="AudioStream" uid="uid://73frlpv3fqvr" path="res://sfx/u_xjrmmgxfru-hit-tree-01-266310.mp3" id="2_bc4ys"]
+[ext_resource type="AudioStream" uid="uid://4g7v3grf7j8x" path="res://sfx/u_xjrmmgxfru-hit-tree-02-266307.mp3" id="3_cqen0"]
+[ext_resource type="Texture2D" uid="uid://b0cwxka6txhbu" path="res://sprites/Ui/progress_bar_background.png" id="3_yfgws"]
+[ext_resource type="Texture2D" uid="uid://o2hwk76nxs0f" path="res://sprites/Ui/progress_bar_filled.png" id="4_6v61f"]
+[ext_resource type="AudioStream" uid="uid://dus6y78ldsgw1" path="res://sfx/u_xjrmmgxfru-hit-tree-03-266306.mp3" id="4_bc4ys"]
+[ext_resource type="FontFile" uid="uid://bf5q81fbv8uay" path="res://fonts/PixelifySans-Regular.ttf" id="5_drp87"]
+[ext_resource type="Texture2D" uid="uid://degfsybc67xy3" path="res://sprites/Ui/button_bg_1_hover1.png" id="6_rynm7"]
+[ext_resource type="Texture2D" uid="uid://b4wjthypoceun" path="res://sprites/Ui/button_bg_1.png" id="7_dcv0n"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t4kkl"]
+size = Vector2(6, 12)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vy5rh"]
+texture = ExtResource("6_rynm7")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_lxixk"]
+texture = ExtResource("7_dcv0n")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ob375"]
+texture = ExtResource("6_rynm7")
+
+[node name="wooden_target_1" type="Area2D" unique_id=1987505908]
+collision_mask = 2
+script = ExtResource("1_ql07f")
+health_max = 10.0
+hit_sfx = Array[AudioStream]([ExtResource("2_bc4ys"), ExtResource("3_cqen0"), ExtResource("4_bc4ys")])
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1630213508]
+position = Vector2(6, -6)
+texture = ExtResource("2_3pc2x")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=481786184]
+position = Vector2(3, -6)
+shape = SubResource("RectangleShape2D_t4kkl")
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="." unique_id=838909903]
+offset_left = -5.0
+offset_top = -17.0
+offset_right = 11.0
+offset_bottom = -14.0
+texture_under = ExtResource("3_yfgws")
+texture_progress = ExtResource("4_6v61f")
+
+[node name="BuildButton" type="Button" parent="." unique_id=461039263]
+offset_left = -8.0
+offset_top = -14.0
+offset_right = 14.0
+offset_bottom = -8.0
+theme_override_fonts/font = ExtResource("5_drp87")
+theme_override_font_sizes/font_size = 3
+theme_override_styles/normal = SubResource("StyleBoxTexture_vy5rh")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_lxixk")
+theme_override_styles/hover = SubResource("StyleBoxTexture_ob375")
+text = "Build Target"
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
